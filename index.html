@@ -2,61 +2,92 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>청년 노동시장 이행 8년 추적 분석</title>
-<meta name="description" content="2017년 미취업 청년을 2024년까지 추적한 결과. 미취업에서 벗어나는 비율은 첫해 36.5%에서 일곱째 해 13.4%로 떨어졌다.">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corner Room Idea</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#fff;color:#10223a;font:16px/1.65 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
-main{max-width:760px;margin:auto;padding:40px 20px 28px}
-h1{margin:0 0 10px;font-size:clamp(26px,4.6vw,38px);line-height:1.25;letter-spacing:-.02em;text-wrap:balance}
-p{margin:0}
-h2{margin:30px 0 0;font-size:17px;line-height:1.4}
-.sub{color:#4b5d73;font-size:14px}
-.chart{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(6px,2vw,18px);margin:14px 0 0;padding:0;list-style:none;text-align:center;font-variant-numeric:tabular-nums}
-.chart li{display:flex;flex-direction:column;justify-content:flex-end;height:206px}
-.chart b{font-size:15px}
-.chart i{display:block;background:#b9c6d3;height:calc(var(--v)*4px)}
-.chart span{border-top:1px solid #10223a;padding-top:4px;font-size:13px;color:#4b5d73}
-.chart .hi i{background:#d94f0b}.chart .hi b{color:#b8420a}
-dl{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:28px 0 0}
-dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
-dd{margin:0;font-size:30px;line-height:1.2;font-weight:700;font-variant-numeric:tabular-nums}
-dt{font-size:14px;line-height:1.5;color:#4b5d73}
-footer{margin-top:28px;font-size:13px;line-height:1.6;color:#4b5d73}
-a{color:inherit;text-underline-offset:3px}
-@media(max-width:520px){main{padding-top:28px}dl{gap:14px}dd{font-size:24px}dt{font-size:13px}}
+  :root { --bg:#f6f4ef; --card:#fff; --ink:#23262b; --sub:#5d636b; --line:#dfdbd1; --accent:#9a3b26; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); line-height:1.6; word-break:keep-all;
+         font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; }
+  .wrap { max-width:1080px; margin:0 auto; padding:48px 16px; }
+  h1 { margin:0; font-size:2.2rem; line-height:1.25; }
+  .intro { margin:8px 0 20px; color:var(--sub); }
+  .filters { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:28px; }
+  .filters button { font:inherit; font-size:.9rem; padding:6px 14px; border:1px solid var(--line);
+                    border-radius:99px; background:var(--card); color:var(--ink); cursor:pointer; }
+  .filters button[aria-pressed="true"] { background:var(--ink); border-color:var(--ink); color:#fff; }
+  /* 화면 폭에 따라 3칸 → 2칸 → 1칸으로 자동 변경 */
+  .grid { display:grid; gap:20px; grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr)); }
+  .card { position:relative; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; }
+  .card:hover { border-color:var(--accent); }
+  .thumb { display:grid; place-items:center; aspect-ratio:16/9; overflow:hidden; border-radius:8px;
+           background:#ebe7dd; color:var(--sub); font-size:.9rem; }
+  .thumb img { width:100%; height:100%; object-fit:cover; }
+  .meta { margin-top:12px; font-size:.85rem; color:var(--sub); }
+  .card h2 { margin:2px 0 4px; font-size:1.2rem; }
+  .card h2 a { color:inherit; text-decoration:none; }
+  .card h2 a::after { content:""; position:absolute; inset:0; border-radius:14px; } /* 카드 전체 클릭 */
+  .card h2 a:focus-visible { outline:none; }
+  .card h2 a:focus-visible::after { outline:3px solid var(--accent); }
+  .card p { margin:0; }
+  footer { margin-top:48px; color:var(--sub); font-size:.9rem; }
 </style>
 </head>
 <body>
-<main>
-  <h1>미취업 청년, 첫해엔 <span style="white-space:nowrap">37%가</span> 벗어났지만 일곱째 해엔 <span style="white-space:nowrap">13%뿐이었다</span></h1>
-  <p>2017년 만 22~39세 청년을 2024년까지 추적했다. 미취업 상태에 오래 남은 집단일수록 빠져나오는 비율이 낮았다.</p>
+<div class="wrap">
+  <header>
+    <!-- ① 제목과 소개 -->
+    <h1>Corner Room Idea</h1>
+    <p class="intro">아무것도 아닌 생각들의 집합소</p>
+    <div class="filters" id="filters"></div>
+  </header>
+  <main class="grid" id="grid"></main>
+  <footer>© 이름</footer>
+</div>
 
-  <h2>남아 있던 미취업자 중 그해 벗어난 비율</h2>
-  <p class="sub">단위 %, 2017년 미취업자 기준</p>
-  <ul class="chart">
-    <li class="hi"><b>36.5</b><i style="--v:36.5"></i><span>2018</span></li>
-    <li><b>28.5</b><i style="--v:28.5"></i><span>2019</span></li>
-    <li><b>22.9</b><i style="--v:22.9"></i><span>2020</span></li>
-    <li><b>21.4</b><i style="--v:21.4"></i><span>2021</span></li>
-    <li><b>18.9</b><i style="--v:18.9"></i><span>2022</span></li>
-    <li><b>16.1</b><i style="--v:16.1"></i><span>2023</span></li>
-    <li class="hi"><b>13.4</b><i style="--v:13.4"></i><span>2024</span></li>
-  </ul>
+<script>
+/* ② 작업 목록: { } 한 묶음이 카드 한 장입니다. 추가하려면 복사해서 붙이세요.
+   image 는 images 폴더에 올린 파일 이름과 대소문자까지 같아야 합니다. */
+const projects = [
+  { title:"ECO_review", type:"웹사이트", status:"공개",
+    desc:"한국 경제성장률을 차트로 봅니다.",
+    url:"https://wideopenpen.github.io/ECO_review/", image:"ECO_review.png" },
+  { title:"청년 노동시장 이행 분석", type:"웹사이트", status:"공개",
+    desc:"청년층의 노동시장 이행 8년을 추적 분석합니다.",
+    url:"https://wideopenpen.github.io/young-labor/", image:"young-labor.png" },
+];
 
-  <h2>8년 내내 같은 상태였던 비율</h2>
-  <dl style="margin-top:10px">
-    <div><dt>2017년 미취업자 중 계속 미취업</dt><dd>16.2%</dd></div>
-    <div><dt>2017년 저소득층 중 계속 저소득</dt><dd>18.9%</dd></div>
-    <div><dt>2017년 고소득층 중 계속 고소득</dt><dd>50.5%</dd></div>
-  </dl>
-
-  <footer>
-    <p>미취업은 1년간 국세청 기록에 근로·사업소득이 없는 상태로, 실업과 다르다. 차트의 비율은 공표된 지속률로 자체 계산한 값이며 국가데이터처 공표치가 아니다.</p>
-    <p>자료: 국가데이터처, 2026년 12월 21일 발표 (<a href="https://mods.go.kr/board.es?mid=a10301061000&amp;act=view&amp;bid=0067&amp;list_no=448394">보도자료</a>, <a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794709">정책브리핑</a>)</p>
-  </footer>
-</main>
+/* 아래는 고치지 않아도 됩니다. */
+const grid = document.getElementById("grid"), filters = document.getElementById("filters");
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text) e.textContent = text;
+  return e;
+}
+function draw(type) {
+  grid.replaceChildren(...projects.filter(p => type === "전체" || p.type === type).map(p => {
+    const card = el("article", "card"), thumb = el("div", "thumb"), img = el("img");
+    img.alt = p.title + " 화면";
+    img.onerror = () => { thumb.textContent = "이미지 준비 중"; };
+    img.src = p.image;
+    thumb.append(img);
+    const h = el("h2"), a = el("a", "", p.title);
+    a.href = p.url;
+    h.append(a);
+    card.append(thumb, el("div", "meta", p.type + " · " + p.status), h, el("p", "", p.desc));
+    return card;
+  }));
+  for (const b of filters.children) b.setAttribute("aria-pressed", b.dataset.type === type);
+}
+for (const t of ["전체", ...new Set(projects.map(p => p.type))]) {
+  const n = t === "전체" ? projects.length : projects.filter(p => p.type === t).length;
+  const b = el("button", "", t + " " + n);
+  b.dataset.type = t;
+  b.onclick = () => draw(t);
+  filters.append(b);
+}
+draw("전체");
+</script>
 </body>
 </html>
